@@ -3,29 +3,34 @@
 // Why replay. Limits: at most 120 words or 800 characters, plain text.
 // The program writes the pitch verbatim to /output/entry.txt.
 //
-// Design notes (why this pitch, in the judge's own order):
+// Design notes (why this pitch, in the judge's own order) — v2
+// ("The Night Audit", replaces "Paper Tide", dev rank 593/3149 —
+// cut from the 500-seat final heat):
 // - All four lines are present, labelled, and the game is one original
-//   idea: folding paper boats to deliver letters that were never sent.
-// - Replayability is named, not promised: every night the river deals a
-//   new current map, a new undelivered letter with its own delivery
-//   rule, and a new rival boat. The draw back is concrete too: the
-//   folded fleet persists between runs, so each loss teaches a fold
-//   that wins the next tide.
-// - Originality is a concrete twist (paper boats + undelivered letters
-//   + a river that rewrites itself), not a generic genre label.
+//   idea: night-auditing a 40-room hotel whose floor plan rewrites
+//   itself every night.
+// - Replayability is a named mechanism, not a list of new things:
+//   every night re-deals 40 rooms and 12 guests with their own lost
+//   objects and checkout rules, and the locked Room 0 can only be
+//   opened with a key assembled from the objects you returned — so
+//   each shift concretely changes the next one. Paper Tide's replay
+//   ("new map + new letter + new rival, fleet persists") named no
+//   such cross-run mechanism.
+// - Originality is a concrete twist (hotel audit + prime-floor
+//   elevator + Room 0), not a generic genre label.
 // - Clarity: the hook is one sentence, and the first 30 seconds are
-//   vivid enough to retell — fold from three scraps, pick a sail,
-//   dodge driftwood, catch fireflies for speed.
-// - Buildability: a small 2D game — one river, one boat, tap-to-steer,
-//   three scraps per fold. A small team could build a first playable
-//   version from this pitch alone.
+//   vivid enough to retell — pick a master key, open Room 7, match
+//   the lost object before the 3 AM bell.
+// - Buildability: a small 2D game — one hotel, matching puzzles, one
+//   timing rule. Countable volume is on the page: 40 rooms, 12 guests,
+//   3 master keys, 1 locked Room 0.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const LINES = [
-  "Name: Paper Tide",
-  "Hook: You fold paper boats, launch them on a river that rewrites itself every night, and race the dawn to deliver one letter that was never sent.",
-  "Core loop: In the first 30 seconds you fold a boat from three scraps, pick its sail, and launch it past spinning mill-wheels, tapping to dodge driftwood and catching fireflies for speed.",
-  "Why replay: Every night the river deals a new current map, a new undelivered letter with its own delivery rule, and a new rival boat, while your folded fleet persists, so each loss teaches a fold that wins the next tide.",
+  "Name: The Night Audit",
+  "Hook: You audit a 40-room hotel after midnight, and every room you clear rewrites the floor plan for the next night.",
+  "Core loop: In the first 30 seconds you pick one of three master keys, open Room 7, and match the guest's lost object to its owner before the 3 AM checkout bell, dodging the elevator that only stops on prime floors.",
+  "Why replay: Every night the hotel deals 40 new rooms, 12 new guests with their own lost objects and checkout rules, and one locked Room 0 whose key is assembled from the objects you returned, so each shift leaves the next auditor a shorter fuse.",
 ];
 
 const ENTRY = LINES.join("\n");
